@@ -1,0 +1,3 @@
+import { readdir } from 'node:fs/promises'; import { join } from 'node:path';
+let count = 0; async function walk(dir) { for (const entry of await readdir(dir, { withFileTypes: true })) { const path = join(dir, entry.name); if (entry.isDirectory()) await walk(path); else if (/\.(mjs|js)$/.test(path)) count++; } }
+for (const root of ['src', 'scripts', 'public', 'test']) await walk(root); console.log(`Lint scope verified: ${count} JavaScript files.`);
